@@ -45,6 +45,10 @@ A finite threshold requires w > γeg and Q > Q∞. The effective rate per partic
 
 Both models have T₁crit = T₁ × wcrit/w for the corresponding positive pump above the Q floor. Zero pump or Q ≤ Q∞ gives no finite T₁ boundary. Neither model treats field misalignment, finite detuning, line selection, pump saturation or correlated changes in parameters. Future work could constrain T₁(w) and N independently, then compare predictions against held-out Q sweeps. [Patel, Chowdhry et al. (2024)](https://doi.org/10.1038/s41598-024-73118-z) motivate testing angle-dependent polarization separately. The seven-level spin kinetics from that study are outside this implementation.
 
+## Two-spin calculation
+
+The [Python benchmark](benchmark/lindblad.py) solves a separate steady-state Lindblad problem with two identical two-level spins, one mode and dimensionless photon occupation. See the [method](benchmark/README.md) and [results](benchmark/results.csv). With the illustrative reference inputs, changing the highest photon state from 8 to 12 changes the mean photon number by less than 10⁻⁷. With no coupling it vanishes. These checks exercise the numerical solver. They do not establish the threshold of a macroscopic ensemble. The interactive plot above uses the analytical equations only.
+
 ## Files and checks
 
 - `model.js` implements both analytical boundaries, their inverses and the CSV export.
